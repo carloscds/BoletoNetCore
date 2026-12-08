@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using BoletoNetCore;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -55,8 +55,8 @@ namespace BoletoNetCore.QuestPdf
 
         private void ComposeCodBarrasBoleto(IContainer container)
         {
-            var codbar = this.boleto.CodigoBarra.CodigoDeBarras.GerarCodBarras128(40);
-            container.Image(codbar, ImageScaling.FitWidth);
+            var codbar = this.boleto.CodigoBarra.CodigoDeBarras.GerarCodBarrasInterleaved2of5(40);
+            container.AlignLeft().Width(292).Image(codbar, ImageScaling.FitWidth);
         }
 
         private void ComposeDocumentoPagador(IContainer container)

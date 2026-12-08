@@ -26,7 +26,7 @@ namespace BoletoNetCore
             if (boleto.NossoNumero.Length == 17)
             {
                 // Se o Nosso Número tem 17 dígitos, obrigatoriamente deve iniciar com "14"
-                if (!boleto.NossoNumero.StartsWith("14"))
+                if (!boleto.NossoNumero.StartsWith("14") && !boleto.NossoNumero.StartsWith("11"))
                     throw new Exception($"Nosso Número ({boleto.NossoNumero}) deve iniciar com \"14\" e conter 17 dígitos.");
             }
             else
@@ -56,7 +56,7 @@ namespace BoletoNetCore
             else
                 throw new ArgumentException("O código do cedente deve ter 6 ou 7 dígitos");
 
-            formataCampoLivre += $"{boleto.NossoNumero.Substring(2, 3)}1{boleto.NossoNumero.Substring(5, 3)}4{boleto.NossoNumero.Substring(8, 9)}";
+            formataCampoLivre += $"{boleto.NossoNumero.Substring(2, 3)}{boleto.NossoNumero.Substring(0, 1)}{boleto.NossoNumero.Substring(5, 3)}{boleto.NossoNumero.Substring(1, 1)}{boleto.NossoNumero.Substring(8, 9)}";
             formataCampoLivre += formataCampoLivre.CalcularDVCaixa();
             return formataCampoLivre;
         }
