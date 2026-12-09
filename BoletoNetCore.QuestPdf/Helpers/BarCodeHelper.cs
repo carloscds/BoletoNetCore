@@ -1,5 +1,6 @@
 ﻿using Barcoder.Code128;
 using Barcoder.Qr;
+using Barcoder.TwoToFive;
 using Barcoder.Renderer.Image;
 using System;
 using System.Collections.Generic;
@@ -24,5 +25,18 @@ namespace BoletoNetCore.QuestPdf
             }
         }
 
+        public static byte[] GerarCodBarrasInterleaved2of5(this string codbar, int? heigthPng = null)
+        {
+            if (string.IsNullOrWhiteSpace(codbar))
+                throw new Exception("Código de barras não informado");
+
+            var bar = TwoToFiveEncoder.Encode(codbar, true, false);
+            var render = new ImageRenderer(barHeightFor1DBarcode: heigthPng ?? 25);
+            using (var ms = new MemoryStream())
+            {
+                render.Render(bar, ms);
+                return ms.ToArray();
+            }
+        }
     }
 }
