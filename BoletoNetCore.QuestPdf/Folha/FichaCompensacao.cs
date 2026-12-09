@@ -79,7 +79,7 @@ namespace BoletoNetCore.QuestPdf
                     });
                 });
 
-                stack.Item().BorderBottom(borda).PaddingHorizontal(2).PaddingBottom(4).Stack(dados =>
+                stack.Item().BorderBottom(borda).PaddingHorizontal(2).Stack(dados =>
                 {
                     dados.Spacing(1.5f);
                     dados.Item().PaddingBottom(1.5f).Text("Pagador", FolhaLayout.Rotulo);
@@ -87,8 +87,8 @@ namespace BoletoNetCore.QuestPdf
                     dados.Item().Text(string.IsNullOrEmpty(pagador[1]) ? " " : pagador[1], FolhaLayout.Valor);
                     dados.Item().Row(row =>
                     {
-                        row.ConstantColumn(292).Text(string.IsNullOrEmpty(pagador[2]) ? " " : pagador[2], FolhaLayout.Valor);
-                        row.RelativeColumn().BorderLeft(borda).PaddingLeft(2).AlignBottom().Text("Cód. baixa", FolhaLayout.Rotulo);
+                        row.ConstantColumn(292).PaddingBottom(4).Text(string.IsNullOrEmpty(pagador[2]) ? " " : pagador[2], FolhaLayout.Valor);
+                        row.RelativeColumn().BorderLeft(borda).PaddingLeft(2).AlignBottom().PaddingBottom(1).Text("Cód. baixa", FolhaLayout.Rotulo);
                     });
                 });
 
