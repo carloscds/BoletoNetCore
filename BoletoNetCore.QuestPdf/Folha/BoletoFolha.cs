@@ -14,8 +14,8 @@ namespace BoletoNetCore.QuestPdf
         {
             container.Page(page =>
             {
-                page.MarginHorizontal(25);
-                page.MarginVertical(25);
+                page.MarginHorizontal(19);
+                page.MarginVertical(19);
                 page.Content().Element(this.ComposeContent);
             });
         }
@@ -52,11 +52,13 @@ namespace BoletoNetCore.QuestPdf
 
                     primeiro = false;
 
+                    stack.Item().AlignCenter().Text("Instruções de Impressão", FolhaLayout.Titulo);
+                    stack.Item().AlignCenter().Text("Imprimir em impressora jato de tinta (ink jet) ou laser em qualidade normal. (Não use modo econômico).", FolhaLayout.Texto);
+                    stack.Item().AlignCenter().Text("Utilize folha A4 (210 x 297 mm) ou Carta (216 x 279 mm) - Corte na linha indicada", FolhaLayout.Texto);
+                    stack.Item().PaddingTop(20).PaddingBottom(8).Element(FolhaLayout.LinhaPontilhada);
                     stack.Item().Component(new ReciboPagador(bol, logo));
-                    stack.Item().PaddingVertical(20).AlignRight().Text("Corte aqui", BoletoPdfConstants.LabelStyle);
-                    stack.Item().ExtendHorizontal().BorderHorizontal(BoletoPdfConstants.BorderSize);
-                    stack.Item().Height(20).ExtendHorizontal();
-                    stack.Item().Component(new ConteudoBoleto(bol, logo));
+                    stack.Item().Height(20);
+                    stack.Item().Component(new FichaCompensacao(bol, logo));
                 }
             });
         }

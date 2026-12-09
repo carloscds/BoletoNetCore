@@ -108,7 +108,7 @@ namespace BoletoNetCore.QuestPdf
 
         private void ComposeLinhaInstrucoesBoleto(IContainer container)
         {
-            container.Height(52f).Stack(stack =>
+            container.MinHeight(52f).Stack(stack =>
             {
                 stack.Item().Text("Instruções (Texto de responsabilidade do benenficiário)", BoletoPdfConstants.LabelStyle);
                 stack.Item().Text(this.boleto.MensagemInstrucoesCaixaFormatado, BoletoPdfConstants.NormalFieldStyle);
