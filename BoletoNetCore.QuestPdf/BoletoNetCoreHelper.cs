@@ -12,7 +12,7 @@ namespace BoletoNetCore
             return new BoletoCarne().BoletoPdf(listaBoletos);
         }
 
-        public static byte[] ImprimirBoletoPdf(this Boletos listaBoletos)
+        public static byte[] ImprimirFolhaPdf(this Boletos listaBoletos)
         {
             return new BoletoFolha().BoletoPdf(listaBoletos);
         }
